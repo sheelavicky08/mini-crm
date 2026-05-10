@@ -45,7 +45,7 @@ export default function Leads() {
     try {
       const params = { page, limit: 10, search };
       if (status !== 'All') params.status = status;
-      const { data } = await axios.get('http://localhost:5000/api/leads', { headers, params });
+      const { data } = await axios.get('https://mini-crm-backend-pr25.onrender.com/api/leads', { headers, params });
       setLeads(data.leads);
       setTotalPages(data.totalPages);
     } catch (err) { console.error(err); }
@@ -54,8 +54,8 @@ export default function Leads() {
   const fetchDropdowns = async () => {
     try {
       const [u, c] = await Promise.all([
-        axios.get('http://localhost:5000/api/users', { headers }),
-        axios.get('http://localhost:5000/api/companies', { headers }),
+        axios.get('https://mini-crm-backend-pr25.onrender.com/api/users', { headers }),
+        axios.get('https://mini-crm-backend-pr25.onrender.com/api/companies', { headers }),
       ]);
       setUsers(u.data);
       setCompanies(c.data);
@@ -83,9 +83,9 @@ export default function Leads() {
     try {
       const sendData = { ...form, company: form.company || null, assignedTo: form.assignedTo || null };
       if (editId) {
-        await axios.put(`http://localhost:5000/api/leads/${editId}`, sendData, { headers });
+        await axios.put(`https://mini-crm-backend-pr25.onrender.com/api/leads/${editId}`, sendData, { headers });
       } else {
-        await axios.post('http://localhost:5000/api/leads', sendData, { headers });
+        await axios.post('https://mini-crm-backend-pr25.onrender.com/api/leads', sendData, { headers });
       }
       setOpen(false); fetchLeads();
     } catch (err) { setFormError(err.response?.data?.message || 'Error saving lead'); }
@@ -93,7 +93,7 @@ export default function Leads() {
 
   const handleDelete = async (id) => {
     if (!window.confirm('Delete this lead?')) return;
-    await axios.delete(`http://localhost:5000/api/leads/${id}`, { headers });
+    await axios.delete(`https://mini-crm-backend-pr25.onrender.com/api/leads/${id}`, { headers });
     fetchLeads();
   };
 

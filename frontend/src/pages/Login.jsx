@@ -15,7 +15,7 @@ export default function Login() {
     if (!form.email || !form.password) { setError('All fields required'); return; }
     try {
       setLoading(true); setError('');
-      const { data } = await axios.post('http://localhost:5000/api/auth/login', form);
+      const { data } = await axios.post('https://mini-crm-backend-pr25.onrender.com/api/auth/login', form);
       login(data.token, data.user);
       navigate('/');
     } catch (err) {

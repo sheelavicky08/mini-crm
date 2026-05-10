@@ -36,7 +36,7 @@ export default function Companies() {
 
   const fetchCompanies = async () => {
     try {
-      const { data } = await axios.get('http://localhost:5000/api/companies', { headers });
+      const { data } = await axios.get('https://mini-crm-backend-pr25.onrender.com/api/companies', { headers });
       setCompanies(data);
     } catch (err) { console.error(err); }
   };
@@ -48,7 +48,7 @@ export default function Companies() {
   const handleSave = async () => {
     if (!form.name) { setFormError('Company name is required'); return; }
     try {
-      await axios.post('http://localhost:5000/api/companies', form, { headers });
+      await axios.post('https://mini-crm-backend-pr25.onrender.com/api/companies', form, { headers });
       setOpen(false);
       fetchCompanies();
     } catch (err) { setFormError(err.response?.data?.message || 'Error saving'); }
@@ -57,7 +57,7 @@ export default function Companies() {
   const handleView = async (company) => {
     setSelected(company);
     try {
-      const { data } = await axios.get(`http://localhost:5000/api/companies/${company._id}`, { headers });
+      const { data } = await axios.get(`https://mini-crm-backend-pr25.onrender.com/api/companies/${company._id}`, { headers });
       setLeads(data.leads || []);
     } catch (err) { setLeads([]); }
     setDetailOpen(true);

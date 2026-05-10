@@ -19,7 +19,7 @@ export default function Dashboard() {
   const [stats, setStats] = useState({ totalLeads: 0, qualifiedLeads: 0, tasksDueToday: 0, completedTasks: 0 });
 
   useEffect(() => {
-    axios.get('http://localhost:5000/api/dashboard',
+    axios.get('https://mini-crm-backend-pr25.onrender.com/api/dashboard',
       { headers: { Authorization: `Bearer ${token}` } })
       .then(res => setStats(res.data))
       .catch(err => console.error(err));

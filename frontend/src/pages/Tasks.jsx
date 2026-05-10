@@ -37,7 +37,7 @@ export default function Tasks() {
 
   const fetchTasks = async () => {
     try {
-      const { data } = await axios.get('http://localhost:5000/api/tasks', { headers });
+      const { data } = await axios.get('https://mini-crm-backend-pr25.onrender.com/api/tasks', { headers });
       setTasks(data);
     } catch (err) { console.error(err); }
   };
@@ -45,8 +45,8 @@ export default function Tasks() {
   const fetchDropdowns = async () => {
     try {
       const [l, u] = await Promise.all([
-        axios.get('http://localhost:5000/api/leads', { headers, params: { limit: 100 } }),
-        axios.get('http://localhost:5000/api/users', { headers }),
+        axios.get('https://mini-crm-backend-pr25.onrender.com/api/leads', { headers, params: { limit: 100 } }),
+        axios.get('https://mini-crm-backend-pr25.onrender.com/api/users', { headers }),
       ]);
       setLeads(l.data.leads || []);
       setUsers(u.data);
@@ -65,7 +65,7 @@ export default function Tasks() {
         lead: form.lead || null,
         assignedTo: form.assignedTo || null,
       };
-      await axios.post('http://localhost:5000/api/tasks', sendData, { headers });
+      await axios.post('https://mini-crm-backend-pr25.onrender.com/api/tasks', sendData, { headers });
       setOpen(false);
       fetchTasks();
     } catch (err) { setFormError(err.response?.data?.message || 'Error saving task'); }
@@ -73,7 +73,7 @@ export default function Tasks() {
 
   const markDone = async (id) => {
     try {
-      await axios.put(`http://localhost:5000/api/tasks/${id}`,
+      await axios.put(`https://mini-crm-backend-pr25.onrender.com/api/tasks/${id}`,
         { status: 'Done' }, { headers });
       fetchTasks();
     } catch (err) { console.error(err); }
